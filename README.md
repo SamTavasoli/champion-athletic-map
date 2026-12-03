@@ -10,11 +10,14 @@ We compared four ways to generate a weekly plan. Giving the model references, sp
 
 ## Start here
 
-1. [Ten-step master notebook](notebooks/Champion_athletic_map_master_notebook.ipynb). Start here for the full project. The tables, charts, calendars, recovery guidance, food facts, and conclusions are saved in the notebook. You can read them without installing anything or running a cell.
+1. [Ten-step master notebook](notebooks/Champion_athletic_map_master_notebook.ipynb). Start here for the exercise classifier, coaching search, four-planner comparison, and app demo. The tables, charts, calendars, recovery guidance, food facts, and conclusions are saved in the notebook. You can read them without installing anything or running a cell.
 2. [Development notebook](notebooks/champion_athletic_map.ipynb). This is our original 39-step workflow, including the training runs, failed planner responses, changes we tested, and the reasons for our decisions.
 3. [Basketball catalog build history](notebooks/step12_basketball_catalog_build_history.ipynb). This shows how we traced a drill back to its practice plan, handled repeated appearances, and recorded what still needed team review.
+4. [Drill lookup and citation prototype](Champion-Athletic-%20Capstone%20Project%20AI%20Arctectural-Layer/Champions%20Athletic%20AI%20architecture%20%282%29.ipynb). This separate notebook tests whether two names lead to the same drill and whether a model cites the coaching passages it receives.
 
 Steps 1–3 of the master notebook cover loading, cleaning, and exploring the Unified dataset. Steps 4–6 explain the frozen splits, trainable models, and held-out classifier results. Steps 7–9 move from reference search to plan generation and the four-planner comparison. Step 10 walks through the fictional athlete’s week and shows exactly what the separate live application returned.
+
+For a quick look at the results, open the master notebook at **Step 5, Figure 5.1** for the neural network’s training history, **Step 6, Table 5.1** for the classifier comparison, or **Step 9, Table 5.2** for planner performance. The [original proposal](Champions%20Athletic%20Map%20-%20Capstone%20Project.docx) describes the initial scope. Other project materials on this branch include the [earlier report draft](reports/final_report/Champions_Athletic_Map_Report_Draft.pdf) and our [academy business-case slides](Champion%20-%20Athletic%20-AI-Advisor-PP%20-Slide.pptx).
 
 ## Exercise classification
 
@@ -40,7 +43,7 @@ We used the pretrained `all-MiniLM-L6-v2` sentence encoder to rank 11 short refe
 | Mean reciprocal rank in the first five (MRR@5) | 0.9792 | The same 24 questions |
 | All required passages appeared in the first five | 1.0000 | 20 fully supported questions |
 
-The original ranking labels and the answerability labels were scored separately. The search returned candidates for all 30 questions, even the eight it could not answer. We also found that the planner’s prompt limit affected which passages it actually saw.
+Five results cover nearly half of this 11-passage collection. The search returned candidates for all 30 questions, even the eight the collection could not answer. We scored retrieval separately from whether the material could answer the question. We also found that the planner’s prompt limit affected which passages it actually saw.
 
 For food questions, we used a separate lookup that reads recorded nutrient values for a selected food and amount. Step 10 shows the result for 150 g of raw bananas. The food values came from the lookup and stayed outside the live scheduling request.
 
@@ -55,7 +58,9 @@ All four workflows used the same local `llama3.1:8b` model through Ollama, witho
 | 3 · With specialist roles | Ask specialists for input, then combine their contributions into a reply. |
 | 4 · With checks and revisions | Run coded checks, ask an evaluator to review the reply, and allow a limited number of revisions. |
 
-We gave each planner the same 200 fictional profiles. Of those, 150 had feasible planning requests, 20 lacked information, 15 had conflicting constraints, and 15 were outside the project’s scope. Planners 2–4 shared the same reference packet for a given case. Python handled retrieval and lookups. We kept the expected answers out of the prompts. The study recorded **800 outcomes** and **2,636 local model submissions**, including specialist, evaluator, and revision calls.
+After a 20-case development pilot, we gave each planner the same **200 fictional requests**, 40 for each age from 13 through 17. Of these, 150 could be scheduled as written, 20 lacked information, 15 had conflicting requirements, and 15 were outside the project’s scope. Planners 2–4 received the same reference packet for a given case. We kept the expected answers out of the prompts.
+
+Each request had **one scored run per planner**, giving **800 final outcomes**. Some workflows called the model several times to prepare, evaluate, or revise one reply. In total, the four workflows made **2,636 local model submissions**.
 
 | Planner | Valid format | Workflow completed | Valid completed plans | Passed coded checks | Fully verified plans | Median time |
 |---|---:|---:|---:|---:|---:|---:|
@@ -68,6 +73,10 @@ Format, workflow completion, and median time cover all 200 cases per planner, in
 
 Planner 1 was fastest and returned the most correctly formatted replies. Planner 4 produced two more valid completed plans than Planner 1, took about six times as long at the median, and reached no final outcome that its evaluator accepted. **None of the four planners produced a fully verified plan.** Some calendars dropped existing practices, added the wrong number of sessions, or exceeded training limits. Our automatic goal check was also unfinished, and some resource checks were inconclusive. We kept those gaps separate from the errors we could confirm. [Statistical analysis](docs/statistical_analysis_findings.md) · [Results and limitations](docs/results_limitations_and_future_improvements.md)
 
+In case **C002**, a 17-year-old asked for two extra basketball sessions totaling at most 40 minutes while keeping Monday’s practice. All four replies passed the format check. All four omitted that practice. Planners 1 and 2 each added 45 minutes, Planner 3 added 70, and Planner 4 added 110. Step 9 of the master notebook compares the four replies for this case.
+
+Planner 4 reached its two-revision limit on 198 requests. On the other two, the model reached its 2,048-token output limit before finishing a revision. Both errors are included in the table. [Saved comparison](results/step33_saved_results_comparison_summary.json) · [Case C087](results/integration/model_calls/f33_22662ab54985a88d_c087_v4_revision1/result.json) · [Case C157](results/integration/model_calls/f33_22662ab54985a88d_c157_v4_revision2/result.json)
+
 ### Team review and uncertainty
 
 After the results were known, we used one assisted team review to examine 160 replies from 40 selected profiles. The sample included 25 feasible profiles and 15 challenge profiles. Across five dimensions, the review recorded 799 numeric scores and one entry marked not applicable. We collected no independent teammate rating sets, so we could not calculate agreement between reviewers. The ratings describe this sample. [Recorded review method](results/team_review/review_1c8c6d51f99740e019ac/review_method_amendment.json)
@@ -76,7 +85,7 @@ For four matched planner comparisons, we resampled the groups 2,000 times with s
 
 ## Fictional-athlete demonstration
 
-The separate **CODE-4 live application** received one request from a fictional 16-year-old beginner who wanted two 15-minute dribbling sessions. It filtered drills by the athlete’s resources, supplied a weekly-rest rule, and checked the returned schedule. Two saved runs of that same request passed the app’s format and completion checks and produced the same calendar.
+Our separate **live basketball planner** received one request from a fictional 16-year-old beginner who wanted two 15-minute dribbling sessions. It filtered drills by the athlete’s resources, supplied a weekly-rest rule, and checked the returned schedule. Two saved runs of that same request passed the app’s format and completion checks and produced the same calendar.
 
 | Day | Local time | Drill |
 |---|---|---|
@@ -85,22 +94,28 @@ The separate **CODE-4 live application** received one request from a fictional 1
 
 The source descriptions give one minute for the first drill and three minutes for the second. The app fit the sessions into the available time, but the draft still left most of each 15-minute block unexplained. These two runs belong to the application demonstration. The four-planner comparison uses only the 800 study outcomes above. Step 10 displays the saved calendar by default. Generating a new plan is optional and creates a separate job. [Saved demonstration runs](results/app_live/jobs/)
 
+## Drill lookup and citation prototype
+
+We tried two names for a drill, “Triple Threat” and “1-2-3 Triple Threat.” Both returned the same drill. A made-up name returned no match. In a separate test, we gave Gemma 3 1B three coaching passages and asked for guidance for a fictional 16-year-old shooting guard. Its reply cited none of the passages. We checked whether citations appeared. We did not score the factual accuracy of that reply. The four-planner results above use the Llama workflows only. [Prototype notebook and saved outputs](Champion-Athletic-%20Capstone%20Project%20AI%20Arctectural-Layer/Champions%20Athletic%20AI%20architecture%20%282%29.ipynb) · [Prototype reference CSV](Champion-Athletic-%20Capstone%20Project%20AI%20Arctectural-Layer/champions_rag_approved_references%20%281%29.csv)
+
+The [companion notebook](Champion-Athletic-%20Capstone%20Project%20AI%20Arctectural-Layer/Capstone_Project%20%281%29.ipynb) shows the earlier dataset and athlete-profile exploration and local Ollama experiments. To read the results, open the saved notebook outputs. To rerun the architecture notebook on another computer, update the input paths in its cells. Some use the original home directory or the filename `champions_rag_approved_references.csv`. Point those reads to the CSV in `data/unified/v1/` and to the prototype reference CSV linked above, whose tracked filename is `champions_rag_approved_references (1).csv`.
+
 ## Running the project locally
 
 ### Get the data for a new Windows checkout
 
-You only need to download the data if you want to execute the notebook or run the applications. For a new Windows checkout, install Git LFS and run the following in PowerShell. The clone setting preserves line endings in files whose checksums the notebook verifies.
+You can read the saved notebook outputs on GitHub. To work with the data locally, install Git LFS and run the following in PowerShell. These clone settings preserve the line endings used by our checksum checks and download the LFS file at the working dataset path. The prototype folder also contains a copy of the same CSV.
 
 ```powershell
 git lfs install
-git clone -c core.autocrlf=false --branch main https://github.com/SamTavasoli/champion-athletic-map.git champion-athletic-map-review
+git clone -c core.autocrlf=false -c lfs.fetchinclude="data/unified/v1/champions_unified_dataset.csv" --branch main https://github.com/SamTavasoli/champion-athletic-map.git champion-athletic-map-review
 cd champion-athletic-map-review
 git lfs pull --include="data/unified/v1/champions_unified_dataset.csv"
 ```
 
-The master notebook uses [`data/unified/v1/`](data/unified/v1/) as its working dataset. Keep `champions_unified_dataset.csv`, `dataset_manifest.json`, `load_unified_dataset.py`, and `READ_ME_FIRST.txt` together. The Unified CSV is 525,355,627 bytes. On Windows you can check that the full file downloaded with `(Get-Item .\data\unified\v1\champions_unified_dataset.csv).Length`. Step 1 also checks it against the release manifest.
+The master notebook uses [`data/unified/v1/`](data/unified/v1/) as its working dataset. It contains 264,921 rows and 24 columns, including the 2,909 exercise records used to define the classifier study. Keep `champions_unified_dataset.csv`, `dataset_manifest.json`, `load_unified_dataset.py`, and `READ_ME_FIRST.txt` together. The Unified CSV is 525,355,627 bytes. On Windows you can check that the full file downloaded with `(Get-Item .\data\unified\v1\champions_unified_dataset.csv).Length`. Step 1 also checks it against the release manifest.
 
-We developed on Windows with Python 3.12.6. Use the prepared project environment and the saved model, schema, prompt, reference, and result files for the part you want to run. `requirements/prototype.txt` pins Streamlit. The classifier has its own recorded package versions. The master notebook leaves new predictions and plan generation switched off by default. [Recorded development environment](docs/current_environment_recorded.md) · [Technical guide](docs/technical_guide.md)
+We developed on Windows with Python 3.12.6. Use the project environment and the saved resources for the component you want to run. The [prototype requirements](requirements/prototype.txt) pin Streamlit only. The [classifier requirements](artifacts/classifiers/exercise-classifier-4f6b6f435ef52fef8f4cca6d/requirements.txt) list the versions used for classifier inference. The master notebook leaves new predictions and plan generation switched off by default. [Recorded development environment](docs/current_environment_recorded.md) · [Technical guide](docs/technical_guide.md)
 
 ### Open a Streamlit application
 
@@ -149,6 +164,8 @@ python -m nbconvert --to python notebooks/champion_athletic_map.ipynb --output-d
 
 ## Repository layout
 
+Use the repository root, the directory that contains `app/`, `notebooks/`, and `src/`, for the commands above. The nested copies below preserve earlier project work.
+
 | Folder | What it contains |
 |---|---|
 | `notebooks/` | Ten-step master notebook, development notebook, catalog build history, and preparation notebooks. Earlier supporting work is in `supporting/` and the dated backup is in `archive/`. |
@@ -161,12 +178,15 @@ python -m nbconvert --to python notebooks/champion_athletic_map.ipynb --output-d
 | `reports/` | Report draft, figures, and archived exports. |
 | `requirements/` | Dependency lists for individual components. |
 | `tests/` | Software checks and their fixtures. |
+| [Architecture prototype](Champion-Athletic-%20Capstone%20Project%20AI%20Arctectural-Layer/) | Drill lookup and citation tests, companion notebook, prototype references, and a copy of the Unified CSV. |
+| [Earlier preparation package](Champions_Athletic_Agent_Ready_Dataset%20_Package/) and [dataset backup](Champions_Dataset_Backup/) | Earlier cleaned source tables and their preparation pipeline. Use `data/unified/v1/` for the master notebook. |
+| [Earlier project snapshot](champion-athletic-map/) | A nested copy of preparation files. The Streamlit apps and ten-step notebook are at the repository root under `app/` and `notebooks/`. |
 
 ## Sources, scope, and next steps
 
 The source register identifies where each dataset came from. At the planning stage we made 127 basketball records, nine general warm-ups, and 29 rule definitions available. We held back seven drill records. Gym exercises stayed outside the planner. A resource being available for the project does not establish its suitability for a particular athlete. When sharing source material, we follow the original terms for the datasets, guidance, and model weights and keep the attribution notices. Separate permission may be needed to redistribute source materials. CDC guidance is included for educational use. CDC does not endorse this project. [Source register](data/source_manifest.csv)
 
-We tested fictional profiles and one local planning model. We did not measure changes in real athletes’ performance. The prototype covers general planning and recorded food facts. Medical diagnosis, injury rehabilitation, and dietary prescriptions are outside its scope.
+For the four-planner comparison we tested fictional profiles and one local planning model. The 150 feasible requests used three original wording patterns, so the study covered a narrower range of phrasing than teenagers might use. We did not measure changes in real athletes’ performance. The prototype covers general planning and recorded food facts. Medical diagnosis, injury rehabilitation, and dietary prescriptions are outside its scope.
 
 Our first change to the planning code would be to place the athlete’s existing practices on the calendar before adding any sessions. We would then check time windows, session counts, rest days, and drill requirements in code, and ask the model to explain how the drills fill each block. Food facts can keep coming directly from the recorded lookup. We would test those changes on fresh cases so the 800 outcomes reported here remain the record of the original comparison.
 
