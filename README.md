@@ -11,7 +11,7 @@ We compared four ways to generate a weekly plan. Giving the model references, sp
 ## Start here
 
 1. [Ten-step master notebook](notebooks/Champion_athletic_map_master_notebook.ipynb). Start here for the exercise classifier, coaching search, four-planner comparison, and app demo. The tables, charts, calendars, recovery guidance, food facts, and conclusions are saved in the notebook. You can read them without installing anything or running a cell.
-2. [Development notebook](notebooks/champion_athletic_map.ipynb). This is our original 39-step workflow, including the training runs, failed planner responses, changes we tested, and the reasons for our decisions.
+2. [Development notebook](notebooks/champion_athletic_map.ipynb). Steps 1–38 document our training runs, failed planner responses, the changes we tested, and why we made those changes.
 3. [Basketball catalog build history](notebooks/step12_basketball_catalog_build_history.ipynb). This shows how we traced a drill back to its practice plan, handled repeated appearances, and recorded what still needed team review.
 4. [Drill lookup and citation prototype](Champion-Athletic-%20Capstone%20Project%20AI%20Arctectural-Layer/Champions%20Athletic%20AI%20architecture%20%282%29.ipynb). This separate notebook tests whether two names lead to the same drill and whether a model cites the coaching passages it receives.
 
