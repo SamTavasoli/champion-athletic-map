@@ -1,60 +1,58 @@
 CHAMPIONS ATHLETIC MAP
-Earlier Agent-Ready Data Package
+Notes on the original data package
 
-For the full capstone project, start with README.md in the repository root.
-It explains the project, links to the notebooks, and describes the results.
+For an overview of our capstone, start with README.md in the main project
+folder. It explains what we built, which notebooks to open, and what we
+found.
 
-FINAL PROJECT DATASET
+WHICH DATASET DID WE USE?
 
-The final project uses data/unified/v1/champions_unified_dataset.csv.
-It contains 264,921 records and 24 columns, including all 256,337 records
-from the earlier package described below. Each original record appears once
-in the final dataset.
+Our final project uses data/unified/v1/champions_unified_dataset.csv.
+It has 264,921 rows and 24 columns. You can find the column descriptions
+and examples in data/unified/v1/READ_ME_FIRST.txt.
 
-The guide to the final dataset is data/unified/v1/READ_ME_FIRST.txt.
+Earlier in the project, we combined nine source tables into one file
+called champions_master_agent_ready.csv. That file had 256,337 rows.
+We kept each of those rows once when we built the final dataset.
 
-EARLIER DATA PACKAGE
+HOW WE ORGANIZED THE EARLIER FILE
 
-File: champions_master_agent_ready.csv
-Records: 256,337
-Columns: record_id, entity_type, source_file, source_row, entity_label,
-         agent_text, data_json
+The earlier file has seven columns:
 
-The earlier package combines records from nine source tables. Each row
-represents one source record. Athlete, food, and exercise records remain
-separate. Use entity_type to select a record type and data_json to access
-the fields specific to that type. The file was designed for ingestion
-and indexing. Select the relevant records and fields before building a
-model training table.
+record_id, entity_type, source_file, source_row, entity_label,
+agent_text, data_json
 
-DATA NOTES
+We kept one row for each source record so we could search the tables
+in one place. For example, an exercise and a food appear in separate
+rows. To work with exercises, first filter by entity_type. Then look
+in data_json for the details specific to each exercise.
 
-- Nutrition: The nutrient_result table lacks a food identifier, nutrient
-  units, and sufficient links to food_portion. It cannot support per-food
-  nutrient estimates on its own. Use food_sample_link only as a linkage
-  table.
+WHAT TO KNOW ABOUT THE DATA
 
-- Player records: Player names are not reliable unique identifiers.
-  The preparation pipeline keeps player biographies and career records
-  separate.
+- Nutrition. The nutrient_result table is missing food IDs and units.
+  The food_sample_link table records links between entries, but it does
+  not give us enough information to calculate nutrients per food from
+  this package alone.
 
-- Basketball statistics: Traded players may have both a season-total
-  row (TOT) and team-specific rows. For player-season totals, avoid
-  counting the TOT row together with its team rows.
+- Player records. We kept player biographies and career records
+  separate because two players can share the same name.
 
-- Missing values: Missing exercise descriptions and nutrient amounts
-  remain null. A missing injury_status is recorded as unknown. It does
-  not establish that an athlete has no injury.
+- Basketball statistics. A player who changed teams can have a row
+  for each team and a season-total row labeled TOT. Adding all those
+  rows together would count the same statistics twice.
 
-- Athlete profiles: Profile fields can contain sensitive personal
-  information. Apply appropriate access controls when using real
-  athlete records.
+- Missing information. We left missing exercise descriptions and
+  nutrient amounts blank. For injury_status, we used "unknown" when
+  the source did not say whether the athlete had an injury.
 
-- Exercise tags: Goal tags are heuristic labels for organizing exercises.
-  They have not been validated as exercise prescriptions.
+- Athlete profiles. If this package is used with real athlete records,
+  access to personal information should be limited to authorized users.
 
-- Application rules: Applications using these nine source tables must
-  enforce their own planning and safety rules.
+- Exercise tags. We used simple rules to group exercises by goal.
+  We did not validate these tags for recommending exercises to an
+  individual athlete.
 
-- Before production use, review source licensing, nutrient units,
-  age appropriateness, and numeric ranges.
+The nine source tables contain data only. An application that uses them
+needs its own planning and safety checks. Before using the data outside
+this project, check the source licenses, nutrient units, numeric ranges,
+and whether the guidance fits the athlete's age.
