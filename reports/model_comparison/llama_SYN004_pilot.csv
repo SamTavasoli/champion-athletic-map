@@ -1,0 +1,73 @@
+model,configuration,athlete_id,scenario_type,generation_time_seconds,generated_tokens,max_new_tokens,output_truncated,response
+Llama-3.1-8B-Instruct,Baseline,SYN004,limited_equipment,41.89,700,700,True,"**Personalized Seven-Day Basketball Development Plan for SYN004**
+
+**Athlete Profile:**
+- Athlete ID: SYN004
+- Age: 14
+- Sport: Basketball
+- Position: Center
+- Experience Level: Beginner
+- Primary Goal: Improve dribbling
+- Available Days per Week: 3
+- Equipment: Basketball
+- Injury Status: None reported
+- Scenario Type: Limited Equipment
+- Scenario Note: No hoop or gym access reported
+
+**Training Objectives:**
+
+1. Improve dribbling skills through fundamental drills and exercises.
+2. Enhance overall fitness and endurance.
+3. Develop strength and agility to support the athlete's growth as a center.
+
+**Seven-Day Training Plan:**
+
+**Day 1 (Monday): Dribbling Fundamentals and Cardio**
+
+1. Warm-up (10 minutes): Jogging, stretching, and dynamic movements.
+2. Dribbling drills (20 minutes):
+	* Stationary dribbling (5 minutes): Focus on proper hand positioning, finger control, and ball movement.
+	* Figure-eight drill (5 minutes): Weave the ball through cones or markers.
+	* Crossover drill (5 minutes): Practice crossovers with both hands.
+	* Dribble-stop drill (5 minutes): Stop and start with the ball.
+3. Cardio (20 minutes): Jogging, jumping jacks, or other low-impact exercises.
+4. Cool-down (5 minutes): Static stretching.
+
+**Day 2 (Wednesday): Strength and Agility Training**
+
+1. Warm-up (10 minutes): Light jogging and dynamic movements.
+2. Strength training (20 minutes):
+	* Bodyweight squats (3 sets of 10 reps)
+	* Push-ups (3 sets of 10 reps)
+	* Lunges (3 sets of 10 reps per leg)
+3. Agility training (20 minutes):
+	* Cones or marker agility ladder drills (5 minutes)
+	* Shuttle runs (5 minutes): Alternate between two points.
+	* Carioca drill (5 minutes): Side-to-side movement with the ball.
+4. Cool-down (5 minutes): Static stretching.
+
+**Day 3 (Friday): Dribbling and Endurance Training**
+
+1. Warm-up (10 minutes): Jogging, stretching, and dynamic movements.
+2. Dribbling drills (25 minutes):
+	* Dribble-weave drill (10 minutes): Weave through cones or markers while maintaining a steady pace.
+	* Dribble-tag drill (10 minutes): Play a game of tag with a partner while dribbling.
+	* Dribble-stop-and-go drill (5 minutes): Stop and start with the ball while moving.
+3. Endurance training (20 minutes): Jogging, jumping jacks, or other low-impact exercises.
+4. Cool-down (5 minutes): Static stretching.
+
+**Recovery Days:**
+
+- Tuesday: Rest day
+- Thursday: Rest day
+- Sunday: Rest day
+
+**Injury Concerns:**
+
+- As the athlete has no reported injuries, we will proceed with caution and avoid any high-impact or high-risk activities.
+- If any discomfort or pain arises during training, the athlete should stop immediately and consult a medical professional.
+
+**Limited Equipment Considerations:**
+
+- Given the lack of access to a hoop or gym, we will focus on bodyweight exercises, agility drills, and dribbling exercises that do not require a hoop or specialized equipment.
+- We"

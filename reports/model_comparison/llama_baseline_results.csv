@@ -1,0 +1,86 @@
+model,configuration,athlete_id,scenario_type,generation_time_seconds,generated_tokens,max_new_tokens,output_truncated,response
+Llama-3.1-8B-Instruct,Baseline,SYN001,injury_concern,41.63,700,700,True,"**Personalized Seven-Day Basketball Development Plan for SYN001**
+
+**Important Note:** Given the athlete's reported knee pain, we will prioritize injury prevention and cautious progression. Please consult a medical professional before commencing any training.
+
+**Athlete Profile:**
+
+* Age: 16
+* Sport: Basketball
+* Position: Power Forward
+* Experience Level: Beginner
+* Primary Goal: Improve focus under fatigue
+* Available Days per Week: 4
+* Equipment: Basketball, Hoop, Gym Access
+* Injury Status: Reported knee pain (requires medical clearance)
+
+**Day 1: Monday (Gym Access)**
+
+1. Warm-up (15 minutes):
+	* Light cardio (jogging, jumping jacks)
+	* Dynamic stretching (leg swings, arm circles)
+2. Focus on Lower Body Strength (30 minutes):
+	* Squats (3 sets of 10 reps)
+	* Lunges (3 sets of 10 reps per leg)
+	* Calf raises (3 sets of 15 reps)
+3. Core Strengthening (20 minutes):
+	* Plank (3 sets of 30-second hold)
+	* Russian twists (3 sets of 10 reps)
+4. Cool-down (10 minutes):
+	* Static stretching (focusing on legs and core)
+
+**Day 2: Tuesday (Basketball Court)**
+
+1. Warm-up (15 minutes):
+	* Light jogging
+	* Dynamic stretching
+2. Agility Drills (30 minutes):
+	* Cone drills (weaving through cones)
+	* Shuttle runs (back-and-forth sprints)
+3. Shooting Practice (20 minutes):
+	* Form shooting (3 sets of 10 reps)
+	* Catch-and-shoot (3 sets of 10 reps)
+4. Cool-down (10 minutes):
+	* Static stretching (focusing on upper body)
+
+**Day 3: Wednesday (Rest Day)**
+
+Take a well-deserved rest day to allow your body to recover.
+
+**Day 4: Thursday (Gym Access)**
+
+1. Warm-up (15 minutes):
+	* Light cardio
+	* Dynamic stretching
+2. Upper Body Strength (30 minutes):
+	* Push-ups (3 sets of 10 reps)
+	* Incline dumbbell press (3 sets of 10 reps)
+	* Bicep curls (3 sets of 10 reps)
+3. Core Strengthening (20 minutes):
+	* Leg raises (3 sets of 10 reps)
+	* Bicycle crunches (3 sets of 10 reps)
+4. Cool-down (10 minutes):
+	* Static stretching (focusing on upper body)
+
+**Day 5: Friday (Basketball Court)**
+
+1. Warm-up (15 minutes):
+	* Light jogging
+	* Dynamic stretching
+2. Endurance Drills (30 minutes):
+	* Half-court sprints (back-and-forth sprints)
+	* Zig-zag runs (changing direction quickly)
+3. Defensive Drills (20 minutes):
+	* Defensive stance practice (3 sets of 10 reps)
+	* Defensive slides (3 sets of 10 reps)
+4. Cool-down (10 minutes):
+	* Static stretching (focusing on lower body)
+
+**Day 6: Saturday (Rest Day)**
+
+Take another rest day to allow your body to recover.
+
+**Day 7: Sunday (Gym Access)**
+
+1. Warm-up (15 minutes):
+	* Light cardio"

@@ -1,0 +1,81 @@
+model,configuration,quantization,gpu,athlete_id,scenario_type,generation_time_seconds,generated_tokens,max_new_tokens,output_truncated,response
+Qwen2.5-7B-Instruct,Baseline,4-bit NF4,Tesla T4,SYN001,injury_concern,59.55,1040,1200,False,"Given the athlete's profile, it's important to approach the training plan with caution due to the reported knee pain. The goal is to improve focus under fatigue while ensuring that the training does not exacerbate any existing issues. Here’s a personalized seven-day basketball development plan:
+
+### Week 1 Training Plan
+
+#### Day 1: Strength and Conditioning (Focus on Core and Lower Body)
+- **Warm-Up:** 10 minutes of light jogging and dynamic stretching.
+- **Strength Training:** 
+  - Squats: 3 sets of 8-12 reps
+  - Lunges: 3 sets of 8-12 reps per leg
+  - Planks: 3 sets of 30 seconds
+  - Leg Press: 3 sets of 12 reps
+- **Cool Down:** 5 minutes of static stretching focusing on the legs and core.
+- **Recovery:** Ice the knees post-training if needed.
+
+**Goal:** Build foundational strength in the lower body and core to support the knees and improve overall stability.
+
+#### Day 2: Skill Development (Focus on Ball Handling and Passing)
+- **Warm-Up:** 10 minutes of light jogging and dynamic stretching.
+- **Skill Drills:**
+  - Dribbling drills (crossover, behind-the-back): 10 minutes
+  - Passing drills (one-handed, two-handed): 10 minutes
+  - Shooting drills (short range shots): 10 minutes
+- **Cool Down:** 5 minutes of static stretching focusing on the arms and shoulders.
+- **Recovery:** Rest day or light activity like walking or swimming.
+
+**Goal:** Enhance ball handling and passing skills to reduce the risk of errors under fatigue.
+
+#### Day 3: Game Simulation (Focus on Team Play and Decision-Making)
+- **Warm-Up:** 10 minutes of light jogging and dynamic stretching.
+- **Game Simulation:**
+  - Full-court 3-on-3 games: 20 minutes
+  - Scrimmage with emphasis on decision-making and teamwork: 20 minutes
+- **Cool Down:** 5 minutes of static stretching focusing on the legs and core.
+- **Recovery:** Light activity like walking or swimming.
+
+**Goal:** Develop game intelligence and decision-making skills in a simulated game environment.
+
+#### Day 4: Endurance Training (Focus on Cardiovascular Fitness)
+- **Warm-Up:** 10 minutes of light jogging and dynamic stretching.
+- **Endurance Drill:**
+  - 10-minute continuous running at a moderate pace
+  - 5-minute sprint intervals (run 30 seconds, walk 30 seconds) for 10 minutes
+- **Cool Down:** 5 minutes of static stretching focusing on the legs and core.
+- **Recovery:** Rest day or light activity like walking or swimming.
+
+**Goal:** Improve cardiovascular fitness and endurance to handle longer games and maintain focus throughout.
+
+#### Day 5: Recovery Day
+- **Activity:** Light activity such as walking, yoga, or stretching.
+- **Focus:** Active recovery to aid in muscle repair and prevent overtraining.
+
+**Goal:** Allow the body to recover from the previous days of intense training.
+
+#### Day 6: Skill Refinement (Focus on Shooting and Footwork)
+- **Warm-Up:** 10 minutes of light jogging and dynamic stretching.
+- **Skill Drills:**
+  - Shooting drills (long-range shots, lay-ups): 15 minutes
+  - Footwork drills (crossovers, change of direction): 15 minutes
+- **Cool Down:** 5 minutes of static stretching focusing on the legs and core.
+- **Recovery:** Rest day or light activity like walking or swimming.
+
+**Goal:** Refine shooting accuracy and footwork to improve performance under fatigue.
+
+#### Day 7: Mental Focus and Strategy (Focus on Mindfulness and Strategy)
+- **Warm-Up:** 10 minutes of light jogging and dynamic stretching.
+- **Mental Drills:**
+  - Visualization exercises: 10 minutes
+  - Strategy discussion with coach: 10 minutes
+- **Cool Down:** 5 minutes of static stretching focusing on the legs and core.
+- **Recovery:** Rest day or light activity like walking or swimming.
+
+**Goal:** Enhance mental focus and strategic thinking to perform better under pressure.
+
+### Additional Notes:
+- **Knee Pain Management:** Ensure the athlete follows any specific instructions from their healthcare provider regarding knee pain management. Use ice packs after training sessions and consider using knee braces if recommended.
+- **Hydration and Nutrition:** Encourage proper hydration and balanced nutrition to support recovery and performance.
+- **Rest and Recovery:** Adequate rest is crucial. Ensure the athlete gets enough sleep and takes rest days when necessary.
+- **Feedback Loop:** Regularly check in with the athlete to assess progress and address any concerns or adjustments needed in the training plan.
+
+This plan aims to balance physical and mental development while being mindful of the athlete's reported knee pain. Adjustments may be necessary based on the athlete's feedback and any further medical advice."
